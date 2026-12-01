@@ -22,21 +22,21 @@ Both pages are ready to serve directly from `dist/`. There are no dependencies t
 
 ## Blog
 
-- The catalog contains the original 75 article records plus the latest article, “How to Identify Good Quality Rice: 7 Checks Mill Labs Use” (17 November 2026), with the supplied banner.
+- The catalog contains the original 75 article records plus “How to Identify Good Quality Rice: 7 Checks Mill Labs Use” (17 November 2026) and the latest article, “Buying Rice in Bulk in Kerala: How Restaurants, Caterers, and Retailers Can Choose a Reliable Rice Supplier” (1 December 2026), with the supplied banners.
 - Search covers titles, categories and excerpts across the entire catalog. Category, sort, search and saved-only filters combine, with 12 results per page.
 - Search and filter state is reflected in the URL, including browser back/forward navigation.
 - Bookmarks persist in this browser using local storage. They are not tied to an account; if storage is unavailable, bookmarks work for the current visit.
-- Article links open the existing local detail template. The latest article is available in full at `how-to-identify-good-quality-rice.html`; older stories retain their existing detail content and official journal links.
-- With JavaScript disabled, all 76 article links remain available, and the latest article's full text is readable on its dedicated page.
+- Article links open the existing local detail template. The latest article is available in full at `/bulk-rice-supplier-kerala` (`bulk-rice-supplier-kerala.html` on a plain static host), including both comparison tables and five FAQs. The rice-quality guide remains at `how-to-identify-good-quality-rice.html`; older stories retain their existing detail content and official journal links.
+- With JavaScript disabled, all 77 article links remain available, and both new articles' full text is readable on their dedicated pages.
 - Newsletter forms prepare email subscription requests. They do not claim an email was sent or a subscription was stored; a mailing service can be connected later.
 
 ## Editing
 
 - Process content: `content/process-main.html`.
 - Blog records: `dist/data/articles.json`.
-- Latest article copy: `content/blog/how-to-identify-good-quality-rice.html`. Its `contentFile` entry in the catalog is relative to `content/`; the builder uses its `url` for the dedicated HTML page. SEO metadata is kept in the catalog, separate from the visible article.
+- Article copy: `content/blog/bulk-rice-supplier-kerala.html` and `content/blog/how-to-identify-good-quality-rice.html`. Each `contentFile` entry in the catalog is relative to `content/`; the builder uses its `url` for the dedicated HTML page. Optional `metaTitle` and `metaDescription` fields preserve exact SEO metadata separately from the visible article heading and introduction.
 - Static page assembly: `scripts/build-editorial-pages.mjs`; it also reuses the navigation/footer markup in `dist/contact.html`.
-- Page styles and behavior: `dist/process.css`, `dist/process.js`, `dist/blog.css`, `dist/blog.js`.
+- Page styles and behavior: `dist/process.css`, `dist/process.js`, `dist/blog.css`, `dist/blog.js`, `dist/blog-detail.css`, `dist/blog-detail.js`. Article tables use keyboard-accessible horizontal scrolling on narrow screens.
 - Shared styles and behavior: `dist/site-pages.css`, `dist/site-pages.js`.
 - Source attribution: `dist/assets/process/sources.json` and `dist/assets/blog/sources.json`.
 

@@ -19,16 +19,18 @@
   function syncMotion() {
     const off = motionOff();
     document.body.classList.toggle('editorial-motion-paused', off);
-    toggle.disabled = reducedMotion.matches;
-    toggle.setAttribute('aria-pressed', String(off));
-    const label = reducedMotion.matches ? 'Reduced motion enabled' : paused ? 'Resume animation' : 'Pause animation';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
-    toggle.textContent = off ? '▷' : 'Ⅱ';
+    if (toggle) {
+      toggle.disabled = reducedMotion.matches;
+      toggle.setAttribute('aria-pressed', String(off));
+      const label = reducedMotion.matches ? 'Reduced motion enabled' : paused ? 'Resume animation' : 'Pause animation';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      toggle.textContent = off ? '▷' : 'Ⅱ';
+    }
     if (off) reveals.forEach(element => element.classList.add('is-visible'));
     dispatchEvent(new CustomEvent('page:motion-change', { detail: { paused: off } }));
   }
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     paused = !paused;
     try { sessionStorage.setItem('editorial-motion-paused', String(paused)); } catch { /* Optional preference. */ }
     syncMotion();

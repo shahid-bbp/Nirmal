@@ -100,7 +100,7 @@
   const formattedDate = new Date(`${article.date}T12:00:00Z`).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
   });
-  document.title = `${article.title} | Keerthi Nirmal`;
+  document.title = article.metaTitle || `${article.title} | Keerthi Nirmal`;
   document.querySelector('meta[name="description"]').content = article.metaDescription || article.description;
   title.textContent = article.title;
   category.textContent = article.category;
