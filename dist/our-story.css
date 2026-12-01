@@ -26,7 +26,7 @@
 .legacy-scroll>span{font-size:20px;line-height:1;color:var(--legacy-green);transition:transform .2s}.legacy-scroll:hover>span{transform:translateY(4px)}
 .legacy-intention{display:flex;align-items:center;justify-content:center;gap:40px;background:#06af80;color:#fff;padding:24px;position:relative;z-index:3;text-align:center}
 .legacy-intention p{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.legacy-intention>span{font-size:20px;line-height:1;color:#b6f2c5}
-.legacy-journey{position:relative;max-width:1440px;margin:auto;padding:30px clamp(30px,5.5vw,85px) 40px;isolation:isolate}
+.legacy-journey{position:relative;max-width:1440px;margin:auto;padding:30px clamp(30px,5.5vw,85px) 40px;isolation:isolate;background:#fff}
 .legacy-chapter{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,17%) minmax(0,1fr);align-items:center;min-height:470px;scroll-margin-top:120px}
 .chapter-art{width:100%;max-width:570px;justify-self:center;aspect-ratio:1}
 .chapter-image-left .chapter-art{grid-column:1;grid-row:1}.chapter-image-left .chapter-copy{grid-column:3;grid-row:1}

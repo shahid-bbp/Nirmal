@@ -16,7 +16,10 @@ export function withNavigation(html, page) {
     .replace(/href="([^"]*)"/g, (_, href) => `href="${href.replace(/##+/g, '#').replace(/\?\?+/g, '?')}"`)
     .replaceAll('href="index#faq"', 'href="faq"')
     .replaceAll('href="index"', 'href="/"');
-  return updated.includes('href="header.css"')
+  const styled = updated.includes('href="header.css"')
     ? updated
     : updated.replace('</head>', '  <link rel="stylesheet" href="header.css">\n</head>');
+  return page === 'index' || styled.includes('href="responsive.css"')
+    ? styled
+    : styled.replace('</head>', '  <link rel="stylesheet" href="responsive.css">\n</head>');
 }
