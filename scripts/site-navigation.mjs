@@ -1,3 +1,38 @@
+const googleHeadTags = [
+  {
+    marker: 'name="google-site-verification"',
+    markup: '<meta name="google-site-verification" content="Jb9Kp8A-JXCf7A7Ik4-pPWPw--JXT6u_c_feXAxkPNw">'
+  },
+  {
+    marker: 'src="https://www.googletagmanager.com/gtm.js?id=GTM-KVLGRS2L"',
+    markup: '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVLGRS2L"></script>'
+  },
+  {
+    marker: 'function gtag(){dataLayer.push(arguments);}',
+    markup: `<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>`
+  }
+];
+
+export function withGoogleHead(html) {
+  if (!/<head\b/i.test(html)) return html;
+  const missingTags = googleHeadTags
+    .filter(({ marker }) => !html.includes(marker))
+    .map(({ markup }) => markup);
+  if (missingTags.length === 0) return html;
+  return html.replace(/<\/head>/i, `  ${missingTags.join('\n  ')}\n</head>`);
+}
+
+export function withoutGoogleHead(html) {
+  return html
+    .replace(/^[ \t]*<meta name="google-site-verification" content="Jb9Kp8A-JXCf7A7Ik4-pPWPw--JXT6u_c_feXAxkPNw">[ \t]*\r?\n?/gm, '')
+    .replace(/^[ \t]*<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-KVLGRS2L"><\/script>[ \t]*\r?\n?/gm, '')
+    .replace(/^[ \t]*<script>\r?\n[ \t]*window\.dataLayer = window\.dataLayer \|\| \[\];\r?\n[ \t]*function gtag\(\)\{dataLayer\.push\(arguments\);\}\r?\n[ \t]*gtag\('js', new Date\(\)\);\r?\n[ \t]*<\/script>[ \t]*\r?\n?/gm, '');
+}
+
 // Keep navigation in the HTML so every destination also works without JavaScript.
 export function withNavigation(html, page) {
   const link = (file, label) => `<a href="${file === 'index' ? '/' : file}"${page === file ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -19,7 +54,8 @@ export function withNavigation(html, page) {
   const styled = updated.includes('href="header.css"')
     ? updated
     : updated.replace('</head>', '  <link rel="stylesheet" href="header.css">\n</head>');
-  return page === 'index' || styled.includes('href="responsive.css"')
+  const navigated = page === 'index' || styled.includes('href="responsive.css"')
     ? styled
     : styled.replace('</head>', '  <link rel="stylesheet" href="responsive.css">\n</head>');
+  return page === 'index' ? withGoogleHead(navigated) : withoutGoogleHead(navigated);
 }
